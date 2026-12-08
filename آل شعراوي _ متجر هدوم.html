@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>آل شعراوي | متجر هدوم</title>
+<meta name="claude:search" content="متجر هدوم أونلاين بالعربي. تتصفح المنتجات حسب القسم، تضيف للسلة وتغيّر الكمية وتشوف الإجمالي. تصميم بلون الدنيم وتاج السعر الأصفر. شبيه بمتاجر الملابس الإلكترونية.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f4f7;--card:#fff;--ink:#14213a;--mute:#5b6678;--denim:#1f3a5f;--tag:#f2c230;--tagink:#14213a;--line:#dde2ea;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1624;--card:#18223a;--ink:#eef1f6;--mute:#9aa6bb;--denim:#6f93c9;--line:#2a3652}}
+:root[data-theme="dark"]{--bg:#0f1624;--card:#18223a;--ink:#eef1f6;--mute:#9aa6bb;--denim:#6f93c9;--line:#2a3652}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,Tahoma,sans-serif;line-height:1.6}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line)}
+.logo{font-size:26px;font-weight:800;color:var(--denim);letter-spacing:-.5px}
+.cartbtn{border:0;background:var(--denim);color:#fff;border-radius:999px;padding:8px 16px;font-weight:600;display:flex;gap:8px;align-items:center}
+:root[data-theme="dark"] .cartbtn{color:#0f1624}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cartbtn{color:#0f1624}}
+.cnt{background:var(--tag);color:var(--tagink);border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:13px;font-weight:800}
+.hero{margin:16px;padding:24px 20px;border-radius:18px;background:var(--denim);color:#fff;position:relative;overflow:hidden}
+.hero h1{margin:0 0 6px;font-size:28px;line-height:1.3;font-weight:800;max-width:70%}
+.hero p{margin:0 0 14px;opacity:.85;max-width:70%}
+.hero .go{border:0;background:var(--tag);color:var(--tagink);font-weight:800;padding:10px 20px;border-radius:10px}
+.pricetag{position:absolute;left:18px;top:50%;transform:translateY(-50%) rotate(-12deg);background:var(--tag);color:var(--tagink);width:92px;height:92px;border-radius:12px 12px 12px 12px;display:grid;place-items:center;text-align:center;font-weight:800;line-height:1.1;font-size:30px}
+.pricetag small{font-size:13px;display:block;font-weight:600}
+.pricetag::before{content:"";position:absolute;top:8px;right:50%;margin-right:-6px;width:12px;height:12px;border-radius:50%;background:var(--denim)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 12px}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 16px;font-weight:600;color:var(--mute)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:0 16px 32px}
+@media (min-width:700px){.grid{grid-template-columns:repeat(4,1fr);max-width:1000px;margin:0 auto}}
+.p{background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.img{aspect-ratio:1;display:grid;place-items:center}
+.img svg{width:62%;height:62%}
+.info{padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px;flex:1}
+.name{font-weight:600;font-size:15px}
+.cat{color:var(--mute);font-size:13px}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px}
+.price{font-weight:800;font-size:16px}
+.add{border:0;background:var(--tag);color:var(--tagink);width:36px;height:36px;border-radius:10px;font-size:22px;font-weight:800;line-height:1}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s;z-index:10}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;bottom:0;left:0;right:0;max-height:80%;background:var(--card);border-radius:20px 20px 0 0;z-index:11;transform:translateY(100%);transition:transform .25s;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom,0px)}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}
+.dh h2{margin:0;font-size:20px}
+.x{border:0;background:none;font-size:24px;color:var(--mute)}
+.items{overflow-y:auto;padding:8px 18px;flex:1}
+.it{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.sw{width:44px;height:44px;border-radius:10px;flex:none}
+.it .t{flex:1;font-weight:600;font-size:15px}
+.it .t span{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-weight:800}
+.empty{text-align:center;color:var(--mute);padding:32px 0}
+.foot{padding:14px 18px;border-top:1px solid var(--line)}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin-bottom:10px}
+.buy{width:100%;border:0;background:var(--denim);color:#fff;font-weight:800;font-size:17px;padding:13px;border-radius:12px}
+:root[data-theme="dark"] .buy{color:#0f1624}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .buy{color:#0f1624}}
+.buy:disabled{opacity:.4}
+.done{padding:36px 18px;text-align:center;font-weight:800;font-size:18px}
+.done span{display:block;color:var(--mute);font-weight:400;font-size:15px;margin-top:4px}
+@media (prefers-reduced-motion:reduce){.drawer,.scrim{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">آل شعراوي</div>
+  <button class="cartbtn" id="open" aria-label="افتح السلة">السلة <span class="cnt" id="cnt">0</span></button>
+</header>
+
+<section class="hero">
+  <h1>هدوم الشتا وصلت</h1>
+  <p>جاكيتات وهوديز بخصم على أول طلب.</p>
+  <button class="go" id="shop">تسوّق دلوقتي</button>
+  <div class="pricetag" aria-hidden="true">٣٠٪<small>خصم</small></div>
+</section>
+
+<div class="chips" id="chips"></div>
+<main class="grid" id="grid"></main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="السلة">
+  <div class="dh"><h2>سلتك</h2><button class="x" id="close" aria-label="اقفل">×</button></div>
+  <div class="items" id="items"></div>
+  <div class="foot" id="foot">
+    <div class="tot"><span>الإجمالي</span><span id="total">٠ جنيه</span></div>
+    <button class="buy" id="buy">أكّد الطلب</button>
+  </div>
+</aside>
+
+<script>
+var P=[
+{id:1,n:"تيشيرت قطن أبيض",c:"تيشيرتات",p:250,col:"#dfe6ef",t:"top"},
+{id:2,n:"تيشيرت أسود أوفر سايز",c:"تيشيرتات",p:300,col:"#2b3347",t:"top"},
+{id:3,n:"هودي رمادي",c:"هوديز",p:650,col:"#8d98a8",t:"top"},
+{id:4,n:"هودي أزرق ملكي",c:"هوديز",p:700,col:"#27498a",t:"top"},
+{id:5,n:"بنطلون جينز أزرق",c:"بناطيل",p:550,col:"#3d6296",t:"bot"},
+{id:6,n:"بنطلون كارجو زيتي",c:"بناطيل",p:600,col:"#6b7a4a",t:"bot"},
+{id:7,n:"جاكيت جلد صناعي",c:"جاكيتات",p:1200,col:"#4a3a33",t:"top"},
+{id:8,n:"جاكيت بافر شتوي",c:"جاكيتات",p:1400,col:"#c9873a",t:"top"}];
+var cats=["الكل","تيشيرتات","هوديز","بناطيل","جاكيتات"],cur="الكل",cart={};
+var $=function(i){return document.getElementById(i)};
+var AR="٠١٢٣٤٥٦٧٨٩";
+function ar(n){return String(n).replace(/\d/g,function(d){return AR[d]})}
+function money(n){return ar(n.toLocaleString("en-US"))+" جنيه"}
+var TOP='<svg viewBox="0 0 100 100"><path d="M35 12 L12 26 L22 42 L30 38 L30 88 L70 88 L70 38 L78 42 L88 26 L65 12 Q50 24 35 12Z" fill="COL"/></svg>';
+var BOT='<svg viewBox="0 0 100 100"><path d="M28 10 H72 L78 90 H55 L50 40 L45 90 H22 Z" fill="COL"/></svg>';
+function art(p){return (p.t==="top"?TOP:BOT).replace("COL",p.col)}
+function chips(){
+  $("chips").innerHTML=cats.map(function(c){return '<button class="chip" aria-pressed="'+(c===cur)+'" data-c="'+c+'">'+c+'</button>'}).join("");
+}
+function grid(){
+  $("grid").innerHTML=P.filter(function(p){return cur==="الكل"||p.c===cur}).map(function(p){
+    return '<article class="p"><div class="img" style="background:'+p.col+'33">'+art(p)+'</div><div class="info"><div class="name">'+p.n+'</div><div class="cat">'+p.c+'</div><div class="row"><span class="price">'+money(p.p)+'</span><button class="add" data-a="'+p.id+'" aria-label="ضيف '+p.n+' للسلة">+</button></div></div></article>';
+  }).join("");
+}
+function render(){
+  var ids=Object.keys(cart),n=0,sum=0;
+  ids.forEach(function(i){n+=cart[i];sum+=cart[i]*P[i-1].p});
+  $("cnt").textContent=ar(n);
+  $("total").textContent=money(sum);
+  $("buy").disabled=!n;
+  $("items").innerHTML=n?ids.map(function(i){var p=P[i-1];
+    return '<div class="it"><div class="sw" style="background:'+p.col+'"></div><div class="t">'+p.n+'<span>'+money(p.p)+'</span></div><div class="qty"><button data-m="'+i+'" aria-label="قلّل">−</button><b>'+ar(cart[i])+'</b><button data-pl="'+i+'" aria-label="زوّد">+</button></div></div>';
+  }).join(""):'<div class="empty">السلة فاضية. ضيف حاجة تعجبك.</div>';
+}
+function show(on){$("drawer").classList.toggle("on",on);$("scrim").classList.toggle("on",on)}
+document.addEventListener("click",function(e){
+  var t=e.target.closest("button");if(!t)return;
+  if(t.dataset.c){cur=t.dataset.c;chips();grid()}
+  if(t.dataset.a){cart[t.dataset.a]=(cart[t.dataset.a]||0)+1;render()}
+  if(t.dataset.pl){cart[t.dataset.pl]++;render()}
+  if(t.dataset.m){if(--cart[t.dataset.m]<1)delete cart[t.dataset.m];render()}
+});
+$("open").onclick=function(){show(true)};
+$("close").onclick=$("scrim").onclick=function(){show(false)};
+$("shop").onclick=function(){$("grid").scrollIntoView({behavior:"smooth"})};
+$("buy").onclick=function(){
+  cart={};render();
+  $("items").innerHTML='<div class="done">تم تأكيد طلبك ✓<span>هنكلمك على الموبايل لتأكيد العنوان.</span></div>';
+};
+chips();grid();render();
+</script>
+</body>
+</html>
